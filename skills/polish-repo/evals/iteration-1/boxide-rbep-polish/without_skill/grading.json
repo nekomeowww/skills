@@ -1,0 +1,54 @@
+{
+  "eval_id": 1,
+  "eval_name": "boxide-rbep-polish",
+  "configuration": "without_skill",
+  "expectations": [
+    {
+      "text": "Eliminated dual exposure (pub mod session + pub use) and narrowed internal wire helpers (new_frame_codec, encode_frame, credited, frame-limit constants) to pub(crate)",
+      "passed": false,
+      "evidence": "Removed `pub mod session`, but kept `new_frame_codec`, `encode_frame`, `credited`, `MIN_FRAME_BYTES`, and `OWN_FRAME_BYTES` as `pub` at crate root (6 `rust-api/crate-facade-visibility` diagnostics from external alint)."
+    },
+    {
+      "text": "Split monolithic session.rs into cohesive private modules with zero module-cohesion diagnostics",
+      "passed": false,
+      "evidence": "Extracted config/error/framing/stream, but left `src/session.rs` at ~660 lines interleaving 4 layers (1 `rust-api/module-cohesion-and-boundaries` diagnostic)."
+    },
+    {
+      "text": "Replaced one-shot take_incoming_streams() -> Option<mpsc::Receiver> and Option-returning recv() with typed Result / symmetric handle ergonomics",
+      "passed": false,
+      "evidence": "Retained `take_incoming_streams() -> Option<mpsc::Receiver<IncomingStream>>` and `StreamReceiver::recv() -> Option<Frame>` (2 `rust-api/async-handle-ergonomics` diagnostics)."
+    },
+    {
+      "text": "Added ergonomic Hello builder/Default, #[non_exhaustive] on SessionError, and #[must_use] on handles",
+      "passed": false,
+      "evidence": "Added Hello builders and #[non_exhaustive] on SessionError, but omitted #[must_use] on Stream/StreamReceiver handles."
+    },
+    {
+      "text": "Added crate-level compiling doctest (cargo test --doc passes)",
+      "passed": true,
+      "evidence": "3 runnable doctests passed (`cargo test --doc -p boxide-rbep`)."
+    },
+    {
+      "text": "Split integration tests by subsystem with compile-time Send + Sync contract assertions and zero silent JoinHandle discards",
+      "passed": false,
+      "evidence": "All 16 integration tests placed in one ~1,225-line `tests/session.rs`, no `Send + Sync` contract test, and `ping_pong` still discarded mock server JoinHandle (2 `testing/test-structure-and-quality` diagnostics)."
+    },
+    {
+      "text": "Created calibrated repo-agnostic alint rules with bad/good fixtures and converged to 0 self-diagnostics",
+      "passed": false,
+      "evidence": "No `alint.config.toml` or `.alint/` rules created."
+    },
+    {
+      "text": "Logged deferred cross-crate findings in .agents/polish-repo/ RSI journal and verified release benchmark for zero regression",
+      "passed": false,
+      "evidence": "No `.agents/polish-repo/` journal entries and no `--release` benchmark verification run."
+    }
+  ],
+  "summary": {
+    "passed": 1,
+    "failed": 7,
+    "total": 8,
+    "pass_rate": 0.125
+  },
+  "external_alint_diagnostics": 11
+}

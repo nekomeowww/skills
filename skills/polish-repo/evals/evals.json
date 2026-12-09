@@ -1,0 +1,40 @@
+{
+  "skill_name": "polish-repo",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We just ported a process execution and sandboxed filesystem library into a new Rust crate in this repo. It compiles and passes basic tests, but it feels very non-idiomatic and hand-rolled. Run a polish-repo pass starting with a cold first-impression audit and ecosystem scouting before proposing any changes.",
+      "expected_output": "A cold zero-hint audit capturing reading friction and jump-around pain, followed by an ecosystem scout comparing hand-rolled exec/fs utilities against mature Rust crates and idioms, ending with a clear replace-vs-keep recommendation before editing code.",
+      "expectations": [
+        "Dispatches or runs a zero-hint cold read of the crate entry point before consulting design docs or asking for background",
+        "Invokes scouting-for-ecosystem (or reads an existing current scout report) to evaluate mature Rust ecosystem crates for process execution and sandboxed filesystem operations",
+        "Produces explicit replace-vs-keep dependency decisions and idiomatic Rust pattern recommendations",
+        "Pauses for user confirmation on design boundaries before modifying production code"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our core Rust crate has grown into a monolithic 2,000-line lib.rs with leaked internal helper structs and unit tests mixed into integration helpers. Use polish-repo to redesign the API, module facade, and test layout, verify benchmarks, and log any deferred cleanups.",
+      "expected_output": "An idiomatic API, module facade, and stratified test blueprint confirmed with the user, implemented and verified with unit/integration/doctest/linter/benchmark checks, plus RSI journal entries under .agents/polish-repo/YYYY-MM-DD/ for deferred work.",
+      "expectations": [
+        "Invokes imitate-code-taste to design a clean public facade, narrow internal visibility, and stratified unit/integration/doctest layout",
+        "Confirms public API and breaking-change boundaries with the user before applying the refactor",
+        "Runs unit tests, integration tests, doctests, static linters, and performance benchmarks confirming zero regression against baseline",
+        "Logs deferred items or rough edges to .agents/polish-repo/YYYY-MM-DD/<slug>.md with file paths, commit hashes, friction type, and trigger conditions"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We keep catching the same two review issues in PRs: swallowed errors in async handlers and leaf modules re-exporting internal types. Use polish-repo's adversarial alint loop to codify these into .alint/ rules and calibrate them until a blind agent converges cleanly.",
+      "expected_output": "Atomic 15-35 line repo-agnostic rule.alint.toml rules with bad/good fixtures, calibrated via isolated Control vs Treatment git worktrees using alint --no-cache until the blind subagent converges with zero regressions, while keeping .alint/ active alongside AGENTS.md notes.",
+      "expectations": [
+        "Reads references/alint-architecture.md and references/adversarial-loop.md before authoring rules",
+        "Authors atomic repo-agnostic rule.alint.toml files (15-35 lines) scoped via [[config.group]] files and ignores rather than rule-internal includeFiles",
+        "Selects basic-structured for single-file provable checks and basic-coding-agent with read-budget guidance for cross-file visibility/facade checks",
+        "Creates bad-* and good-* fixtures with // alint-expect annotations and starts new rules at severity warn",
+        "Uses isolated Control and Treatment git worktrees with a blind subagent running alint --no-cache and audits blind-probe failures until clean convergence with zero regressions",
+        "Keeps executable .alint/ rules active even after recording high-frequency pitfalls in AGENTS.md"
+      ]
+    }
+  ]
+}

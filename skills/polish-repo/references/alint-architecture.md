@@ -1,0 +1,62 @@
+# `alint` Architecture Reference
+
+Distilled lessons from multi-repo `alint` deployments. Follow these patterns so semantic lint rules stay fast, low-noise, and maintainable.
+
+## Why Legacy Monolithic Rules Rot
+
+Monolithic JS/TS rule configs stuffed with 250-line prose rubrics and long few-shot examples systematically degrade into ~5% true positives and ~88% false positives. Models lose focus across sprawling criteria and hallucinate violations by pattern-matching incidental examples.
+
+**Replacement standard:**
+- Keep each `rule.alint.toml` atomic and focused on one invariant (15–35 lines).
+- Write repo-agnostic rules describing the general structural pattern; keep repo-specific symbol names out of rule prompts so rules stay transferable and never overfit.
+- Express criteria positively and falsifiably: state what constitutes a concrete violation and what valid code looks like.
+
+## Dual Config Split
+
+Separate fast PR gating from deep periodic sweeps:
+
+| Config | Purpose | Typical Invocation | Rule Selection |
+| :--- | :--- | :--- | :--- |
+| `alint.config.toml` | PR gate on changed files | `alint --dirty` | High-precision, fast rules (`basic-structured` or tightly budgeted `basic-coding-agent`) |
+| `alint.audit.toml` | Periodic repo-wide audit | `alint -c alint.audit.toml` | Full rule set including slower cross-file architectural checks and newly incubating `"warn"` rules |
+
+## Two-Tier Plugin Layout
+
+Organize rules by ownership scope:
+
+- **Repo-wide rules**: `.alint/<domain>/<rule>/rule.alint.toml` (e.g., `.alint/errors/swallowed-result/rule.alint.toml`, `.alint/api/leaked-internal-type/rule.alint.toml`).
+- **Co-located package rules**: `<pkg-root>/.alint/<rule>/rule.alint.toml` for invariants specific to one crate, service, or package.
+
+## Runner Selection
+
+Match the runner to the evidence boundary required to prove a violation:
+
+| Runner | Use When | Constraints & Guidance |
+| :--- | :--- | :--- |
+| `basic-structured` | The violation is **100% provable from a single file** (local error handling, missing local guards, redundant wrappers, non-idiomatic local idioms). | Fast and cheap; supports high `--rule-concurrency`. Keep cross-file claims out of `basic-structured` prompts—the runner cannot see other files and will speculate. |
+| `basic-coding-agent` | Proving the violation requires **cross-file evidence** (caller inspection, `pub` re-export facades, trait bounds like `Send + Sync`, `#[must_use]` propagation, module coupling). | Include explicit read-budget guidance in the prompt (e.g., "inspect only the target file, its direct entry point, and up to 3 callers") so execution stays bounded. |
+
+## Scoping & Cache Hygiene
+
+- **Scope strictly in config groups**: Define `files` and `ignores` globs inside `[[config.group]]` entries in `alint.config.toml` / `alint.audit.toml`. Omit `includeFiles` inside individual `rule.alint.toml` files so every rule remains reusable across directory layouts.
+- **Bypass cache during calibration**: Always pass `--no-cache` (or remove `.alintcache`) whenever iterating on rule prompts, globs, or fixtures. Stale cache entries mask prompt regressions and create false confidence.
+
+## Fixtures & Severity Promotion
+
+Every rule ships with minimal calibration fixtures:
+
+- Place `bad-*` fixtures (must trigger, annotated with `// alint-expect`) and `good-*` fixtures (must produce zero findings) beside the rule or in a dedicated fixture directory.
+- Start every new rule at `severity = "warn"`.
+- Promote a rule to `severity = "error"` only after it achieves **measured 0 FP** across real PRs and passes blind-probe calibration.
+
+## Pairing with Deterministic Checks
+
+Reserve `alint` for semantic taste and design invariants that static tools cannot reliably capture. Push deterministic invariants to deterministic tools:
+
+- Formatting, unused code, and syntax lints → compiler lints (`clippy`, `eslint`, `ruff`, etc.).
+- Module/layer import boundaries → deterministic AST linters or architectural unit tests.
+- Type/trait contracts (`Send + Sync`, `#[must_use]`, exhaustive matches) → compile-time assertions and static tests.
+
+## Dual Memory (`AGENTS.md` + `.alint/`)
+
+When a pitfall recurs often enough to document in `AGENTS.md`, keep its `.alint/` rule active. `AGENTS.md` informs agents upfront to reduce churn; `.alint/` enforces the invariant mechanically at review time. Treat `AGENTS.md` as guidance and `.alint/` as the gate.
