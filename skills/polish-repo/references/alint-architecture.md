@@ -66,12 +66,13 @@ When a pitfall recurs often enough to document in `AGENTS.md`, keep its `.alint/
 Because LLM lint cost scales as `files × rules` and even a 1% FPR compounds across dozens of rules, **never commit a freshly drafted rule straight into the permanent PR gate**. Use a two-stage lifecycle:
 
 ### Stage 1: Ephemeral Probe → Read, Reflect & Refine
-1. **Draft cheaply**: Place experimental rules in `.alint/_ephemeral/<slug>/rule.alint.toml` (gitignored or kept out of `alint.config.toml`) and run them with `--no-cache` against target packages or the repo.
-2. **Read & reflect on every hit**: Have an agent inspect each finding in its real code context and critically judge whether it is a genuine defect/taste violation or noise—do not blindly fix or blindly accept.
-3. **Refine the rule itself**: Fix confirmed real issues across the codebase, tighten the ephemeral rule's criteria and `evidence.suggestion` to eliminate false positives, and re-run `--no-cache` until precision and recall are satisfactory.
+1. **Draft cheaply**: Place experimental rules in `.alint/_ephemeral/<slug>/rule.alint.toml` (gitignored or kept out of `alint.config.toml`) and run them with `--no-cache` against target packages or the repo. Use TOML literal multiline strings (`'''...'''`) for prompts containing backslashes (e.g., Windows paths or regexes) so TOML parsing does not fail.
+2. **Lockfile hygiene**: Running `alint plugin install -c .alint/_ephemeral/alint.toml` overwrites the repo root's `.alint/plugins/lock.json` and wipes permanent plugin entries. Always restore `.alint/plugins/lock.json` (`git checkout -- .alint/plugins/lock.json` or re-run `alint plugin install`) as soon as ephemeral probing finishes.
+3. **Read & reflect on every hit**: Have an agent inspect each finding in its real code context and critically judge whether it is a genuine defect/taste violation or noise—do not blindly fix or blindly accept.
+4. **Refine the rule itself**: Fix confirmed real issues across the codebase, tighten the ephemeral rule's criteria and `evidence.suggestion` to eliminate false positives, and re-run `--no-cache` until precision and recall are satisfactory.
 
 ### Stage 2: Consolidation (Rule Budget: 8–12 Active Rules)
-Keep permanent `alint.config.toml` rules bounded at **8–12 active rules** (soft ceiling ~15). Once an ephemeral rule stabilizes, consolidate it into exactly one outcome:
+Keep permanent `alint.config.toml` rules bounded at **8–12 active rules** (soft ceiling ~15). When persisting `bad-*`/`good-*` fixtures under `.alint/<domain>/<rule>/fixtures/`, add `.alint/**/fixtures/**` to top-level `ignores` in `alint.config.toml` so unrelated permanent rules do not fire on intentional `bad-*` fixtures, and include the fixture path explicitly only in that rule's calibration group/run. Once an ephemeral rule stabilizes, consolidate it into exactly one outcome:
 
 | Outcome | When to Choose | Action |
 | :--- | :--- | :--- |
