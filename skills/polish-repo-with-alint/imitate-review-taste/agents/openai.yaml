@@ -1,0 +1,7 @@
+interface:
+  display_name: "Imitate Review Taste"
+  short_description: "Distill GitHub PR review comments into alint rules and taste docs"
+  default_prompt: "Use $imitate-review-taste to mine recurring PR review comments from GitHub and distill them into calibrated alint rules or taste references."
+
+policy:
+  allow_implicit_invocation: true

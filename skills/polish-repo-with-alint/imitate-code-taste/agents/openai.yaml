@@ -1,0 +1,7 @@
+interface:
+  display_name: "Imitate Code Taste"
+  short_description: "Shape idiomatic APIs, module facades, and stratified tests"
+  default_prompt: "Use $imitate-code-taste to review and reshape the public API surface, module encapsulation, and test structure."
+
+policy:
+  allow_implicit_invocation: true

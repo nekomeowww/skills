@@ -1,0 +1,7 @@
+interface:
+  display_name: "Polish Repo Auto"
+  short_description: "Unattended end-to-end repo polish on an isolated branch"
+  default_prompt: "Use $polish-repo-auto to run an autonomous end-to-end polish pass on an isolated branch and report the diff, tests, and benchmarks."
+
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Scouting for Ecosystem"
+  short_description: "Scout gold-standard libraries, crates, and community idioms"
+  default_prompt: "Use $scouting-for-ecosystem to survey mature libraries and reference repositories before hand-rolling or refactoring this subsystem."
+
+policy:
+  allow_implicit_invocation: true

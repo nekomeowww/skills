@@ -1,0 +1,7 @@
+interface:
+  display_name: "Polish Repo"
+  short_description: "Interactive audit, scouting, API polish, and alint calibration"
+  default_prompt: "Use $polish-repo to audit, scout ecosystem idioms, polish the public API and module boundaries, and calibrate alint rules."
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,7 @@
+interface:
+  display_name: "House-Keeping"
+  short_description: "Post-sprint triage of RSI journal, hotspots, and alint rule budget"
+  default_prompt: "Use $house-keeping to triage .agents/polish-repo/ entries, scan recent sprint hotspots, consolidate alint rules, and archive resolved items."
+
+policy:
+  allow_implicit_invocation: true
