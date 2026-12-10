@@ -1,12 +1,12 @@
-# `mine-review-taste` A/B Benchmark (Iteration 1)
+# `imitate-review-taste` A/B Benchmark (Iteration 1)
 
 - **Eval**: `rc-pr-review-mining` (5 recent Go PRs with human review threads: #167, #195, #199, #225, #241)
 - **Alint Model**: `modal-qwen4/qwen/qwen4-35b-a3b` (`--rule-concurrency 32 --no-cache`)
-- **Setup**: Paired isolated git worktrees at the same `HEAD` (`85dc32bd`), identical prompt; only the treatment arm had `mine-review-taste` loaded.
+- **Setup**: Paired isolated git worktrees at the same `HEAD` (`85dc32bd`), identical prompt; only the treatment arm had `imitate-review-taste` loaded.
 
 ## Results Summary
 
-| Metric | `without_skill` (Baseline) | `with_skill` (`mine-review-taste`) | Delta |
+| Metric | `without_skill` (Baseline) | `with_skill` (`imitate-review-taste`) | Delta |
 |---|---:|---:|---:|
 | Rubric Pass Rate | **62.5%** (5/8) | **87.5%** (7/8) | **+25.0%** |
 | Uncovered Semantic Themes Captured | 3 / 5 | **5 / 5** | **+2** |

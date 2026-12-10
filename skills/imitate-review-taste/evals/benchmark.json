@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "skill_name": "mine-review-taste",
+    "skill_name": "imitate-review-taste",
     "timestamp": "2026-12-10T14:12:00+08:00",
     "evals_run": ["rc-pr-review-mining"],
     "runs_per_configuration": 1,
@@ -69,6 +69,6 @@
   "notes": [
     "With-skill achieved 5/5 semantic theme coverage (+2 over baseline), 0 wasted LLM rules on deterministic syntax checks, 100% recall / 0% FPR / 100% precision across 100 real before/after + HEAD evaluations, plus 3 bonus real TPs in builder.go.",
     "Held-out generalization on 6 untouched sibling toolchain files (29/30 completed, 1 transient connect timeout) produced 0 false positives across 4/5 rules and caught 2 genuine missing provenance links (deno.go:21, zig.go:20) plus 1 strict-placement provenance note (proto.go:22) with concrete fix suggestions.",
-    "The single remaining failure in with_skill (ephemeral /tmp/ calibration without persisting bad-*/good-* fixtures under .alint/) and the basic-structured + held-out generalization lessons were fed directly back into mine-review-taste/SKILL.md."
+    "The single remaining failure in with_skill (ephemeral /tmp/ calibration without persisting bad-*/good-* fixtures under .alint/) and the basic-structured + held-out generalization lessons were fed directly back into imitate-review-taste/SKILL.md."
   ]
 }

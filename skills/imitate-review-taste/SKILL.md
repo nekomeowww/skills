@@ -1,9 +1,9 @@
 ---
-name: mine-review-taste
-description: Distill a reviewer's recurring PR review comments and their before/after fix commits from GitHub into reusable taste references, calibrated alint rules with bad/good fixtures, or RSI journal entries. Use when the user asks to mine/distill PR review comments, learn their code-review taste from GitHub PRs, turn repeated review feedback into alint rules, or invokes /mine-review-taste.
+name: imitate-review-taste
+description: Distill a reviewer's recurring PR review comments and their before/after fix commits from GitHub into reusable taste references, calibrated alint rules with bad/good fixtures, or RSI journal entries. Use when the user asks to mine/distill PR review comments, imitate or learn their code-review taste from GitHub PRs, turn repeated review feedback into alint rules, or invokes /imitate-review-taste.
 ---
 
-# Mine Review Taste
+# Imitate Review Taste
 
 Extract recurring architectural and style taste from real GitHub PR review threads (`comment` + `diff_hunk` + follow-up fix commit) and turn them into durable, enforceable assets.
 

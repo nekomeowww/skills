@@ -8,7 +8,7 @@ A composable suite of agent skills for auditing, redesigning, and maintaining hi
 flowchart LR
     FeatureWork["Normal Feature Work"] -->|logs friction| Journal[".agents/polish-repo/"]
     Journal --> HK["house-keeping"]
-    Reviews["GitHub PR Reviews"] --> Mine["mine-review-taste"]
+    Reviews["GitHub PR Reviews"] --> Mine["imitate-review-taste"]
     Mine --> Taste
     Mine --> Alint
     Mine --> Journal
@@ -34,7 +34,7 @@ flowchart LR
 | `polish-repo` | Interactive end-to-end polish loop with user boundary sign-off | When polishing a crate/package, fixing architectural debt, or authoring `alint` rules |
 | `polish-repo-auto` | Autonomous, zero-human-in-the-loop variant of `polish-repo` | When you want an unattended polish pass on an isolated branch with a full diff + benchmark report |
 | `house-keeping` | Post-sprint triage of RSI journal entries and recent commit hotspots | After rapid feature shipping to clean up debt and promote recurring issues into rules |
-| `mine-review-taste` | Distill recurring GitHub PR review comments & before/after fixes into rules and taste docs | When turning a reviewer's repeated PR feedback into `alint` rules, `references/<lang>.md`, or RSI entries |
+| `imitate-review-taste` | Distill recurring GitHub PR review comments & before/after fixes into rules and taste docs | When turning a reviewer's repeated PR feedback into `alint` rules, `references/<lang>.md`, or RSI entries |
 
 ## Installation
 
