@@ -1,7 +1,17 @@
 ---
 name: scouting-for-ecosystem
-description: Scout libraries, crates, and gold-standard peer repositories before adopting dependencies or hand-rolling subsystems. Use when comparing ecosystem choices, evaluating third-party packages, auditing dependency manifests, or invoking /scouting-for-ecosystem.
+description: >-
+  Scout libraries, crates, and gold-standard peer repositories before adopting
+  dependencies or hand-rolling subsystems. Use when comparing ecosystem choices,
+  evaluating third-party packages, auditing dependency manifests, or invoking
+  /scouting-for-ecosystem.
+license: MIT
+metadata:
+  author: nekomeowww
+  version: "0.1.0"
 ---
+
+# Scouting for Ecosystem
 
 Evidence-based ecosystem scouting prevents two costly mistakes: hand-rolling solved infrastructure and adopting the first search result without seeing its transitive weight or runtime footguns. Every recommendation must come from real manifests, stdlib checks, and candidate source inspection rather than memory.
 

@@ -1,7 +1,19 @@
 ---
 name: house-keeping
-description: Post-sprint repository triage and cleanup: harvests .agents/polish-repo/ RSI journal entries and recent sprint commits, runs a cold first-impression scan on the heaviest changed files, triages debt into quick cleanups, re-scouting, API polish, or new alint rules, and archives resolved entries. Use after rapid feature shipping, at sprint end, or when invoked as /house-keeping.
+description: >-
+  Post-sprint repository triage and cleanup: harvests .agents/polish-repo/ RSI
+  journal entries and recent sprint commits, runs a cold first-impression scan
+  on the heaviest changed files, triages debt into quick cleanups, re-scouting,
+  API polish, or alint rule consolidation, and archives resolved entries. Use
+  after rapid feature shipping, at sprint end, or when invoked as
+  /house-keeping.
+license: MIT
+metadata:
+  author: nekomeowww
+  version: "0.1.0"
 ---
+
+# House-Keeping
 
 Post-sprint triage workflow that converts hurried sprint residue and RSI journal notes into cleanups, targeted refactors, and durable `alint` rules.
 

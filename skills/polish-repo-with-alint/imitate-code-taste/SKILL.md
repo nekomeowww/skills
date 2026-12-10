@@ -1,7 +1,17 @@
 ---
 name: imitate-code-taste
-description: Shape API design, module encapsulation, idiomatic style, and test stratification to match high-craft language conventions. Use when improving public surfaces, refactoring module boundaries, raising code readability, or invoking /imitate-code-taste.
+description: >-
+  Shape API design, module encapsulation, idiomatic style, and test
+  stratification to match high-craft language conventions. Use when improving
+  public surfaces, refactoring module boundaries, raising code readability, or
+  invoking /imitate-code-taste.
+license: MIT
+metadata:
+  author: nekomeowww
+  version: "0.1.0"
 ---
+
+# Imitate Code Taste
 
 Code taste is structural, not cosmetic: narrow public surfaces, explicit ownership, composable seams, and stratified tests make a codebase legible to humans and agents alike. Design the public boundary first so refactoring simplifies callers instead of churning them.
 

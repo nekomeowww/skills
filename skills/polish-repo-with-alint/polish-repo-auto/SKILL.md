@@ -1,7 +1,18 @@
 ---
 name: polish-repo-auto
-description: Autonomous, zero-human-in-the-loop repository polishing workflow: runs cold audit, ecosystem scouting, idiomatic API and module redesign, adversarial alint calibration in isolated worktrees, full verification and benchmarks, and RSI journaling without mid-loop pauses. Use when the user asks for an unattended, hands-off, or autonomous repo polish.
+description: >-
+  Autonomous, zero-human-in-the-loop repository polishing workflow: runs cold
+  audit, ecosystem scouting, idiomatic API and module redesign, adversarial
+  alint calibration in isolated worktrees, full verification and benchmarks, and
+  RSI journaling without mid-loop pauses. Use when the user asks for an
+  unattended, hands-off, or autonomous repo polish.
+license: MIT
+metadata:
+  author: nekomeowww
+  version: "0.1.0"
 ---
+
+# Polish Repo Auto
 
 Zero-human-in-the-loop variant of `polish-repo`. Runs end-to-end on a dedicated branch or worktree without pausing for mid-loop approvals, and delivers a verified diff, benchmark comparison, calibrated `.alint/` rules, and RSI journal entries.
 

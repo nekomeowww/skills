@@ -1,7 +1,18 @@
 ---
 name: polish-repo
-description: Interactive end-to-end repository polishing loop: cold first-impression audit, ecosystem scouting, idiomatic API and module redesign, adversarial alint rule calibration, benchmark verification, and RSI journaling. Use when polishing a repository or crate, hardening a port or monolith, cleaning up architectural debt, or codifying repo taste into executable alint rules.
+description: >-
+  Interactive end-to-end repository polishing loop: cold first-impression audit,
+  ecosystem scouting, idiomatic API and module redesign, adversarial alint rule
+  calibration, benchmark verification, and RSI journaling. Use when polishing a
+  repository or crate, hardening a port or monolith, cleaning up architectural
+  debt, or codifying repo taste into executable alint rules.
+license: MIT
+metadata:
+  author: nekomeowww
+  version: "0.1.0"
 ---
+
+# Polish Repo
 
 Interactive workflow for raising a repository's structural quality and codifying its taste into executable gates. Execute the six stages in order; stop only at explicit user confirmation points.
 
