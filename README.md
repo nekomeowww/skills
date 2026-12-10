@@ -2,7 +2,9 @@
 
 A composable suite of agent skills for auditing, redesigning, and maintaining high-craft repositories — combining ecosystem scouting, idiomatic design imitation, adversarial `alint` rule calibration, and Recursive Self-Improvement (RSI) journaling.
 
-## Skill Graph
+## Suites
+
+### `skills/polish-repo-with-alint/`
 
 ```mermaid
 flowchart LR
@@ -44,9 +46,9 @@ Install the suite with your agent skill manager or copy the `skills/` directory 
 # Using the skills CLI
 npx skills add <repo-url>
 
-# Or clone and symlink into a local skills directory
-git clone <repo-url> repo-craft-skills
-ln -s "$(pwd)/repo-craft-skills/skills/"* ~/.agents/skills/
+# Or clone and symlink a suite into your local skills directory
+git clone <repo-url> skills
+ln -sfn "$(pwd)/skills/skills/polish-repo-with-alint/"* ~/.agents/skills/
 ```
 
 ## How the Adversarial `alint` Loop Works
@@ -60,7 +62,7 @@ Prose style guides rot when they rely on human memory alone, and bloated LLM lin
 3. **Tighten until convergence**: Audit every false positive, cross-file blind spot, or regression in the Treatment arm. Refine the rule prompt or runner until the blind loop converges cleanly with zero regressions against Control.
 4. **Dual memory**: Document high-frequency pitfalls in `AGENTS.md` for session context while keeping executable `.alint/` rules active as the enforced gate.
 
-See [`skills/polish-repo/references/alint-architecture.md`](skills/polish-repo/references/alint-architecture.md) and [`skills/polish-repo/references/adversarial-loop.md`](skills/polish-repo/references/adversarial-loop.md) for the full specification.
+See [`skills/polish-repo-with-alint/polish-repo/references/alint-architecture.md`](skills/polish-repo-with-alint/polish-repo/references/alint-architecture.md) and [`skills/polish-repo-with-alint/polish-repo/references/adversarial-loop.md`](skills/polish-repo-with-alint/polish-repo/references/adversarial-loop.md) for the full specification.
 
 ## How the RSI Journal Works
 
@@ -70,4 +72,4 @@ During fast feature sprints, stopping to refactor every rough edge kills momentu
 2. **Triage post-sprint**: Running `house-keeping` reads all active journal entries alongside recent `git log` hotspots, executes safe quick cleanups, and routes deeper issues to `scouting-for-ecosystem`, `polish-repo`, or new `alint` rules.
 3. **Compound and archive**: Resolved entries move to `.agents/polish-repo/archive/`, while recurring patterns become executable `.alint/` rules that protect every future PR.
 
-See [`skills/polish-repo/references/rsi-journal.md`](skills/polish-repo/references/rsi-journal.md) for the entry template and conventions.
+See [`skills/polish-repo-with-alint/polish-repo/references/rsi-journal.md`](skills/polish-repo-with-alint/polish-repo/references/rsi-journal.md) for the entry template and conventions.
