@@ -27,7 +27,7 @@ Never dump everything into `AGENTS.md`. Route each theme by enforceability:
 | Theme Type | Target Artifact |
 |---|---|
 | **Deterministic syntax/API preference** (e.g., `make(...)`, `path.Join`, test package naming) | Native linter config (`golangci-lint`, `clippy`, `eslint`) first; only use `alint` if no deterministic rule exists. |
-| **Semantic / architectural smell** (e.g., hand-rolled parser, duplicated enum strings, misplaced format owner) | Start as an **ephemeral probe rule** under `.alint/_ephemeral/<slug>/rule.alint.toml` (prefer `builtInAgent = "basic-structured"` for fast 35B-class models, where `basic-coding-agent` frequently stalls without calling `report_findings`). Only promote to permanent `.alint/<domain>/<rule>/` with persisted `bad-*` / `good-*` fixtures during consolidation. |
+| **Semantic / architectural smell** (e.g., hand-rolled parser, duplicated enum strings, misplaced format owner) | Start as an **ephemeral probe rule** under `.alint/_ephemeral/<slug>/rule.alint.toml` (use `builtInAgent = "basic-structured"` for single-file provable checks, and `basic-coding-agent` only when cross-file evidence is genuinely needed). Only promote to permanent `.alint/<domain>/<rule>/` with persisted `bad-*` / `good-*` fixtures during consolidation. |
 | **Broad language idiom or scouting habit** | Append a concise bullet to `imitate-code-taste/references/<lang>.md` (and optionally a 1-line pointer in `AGENTS.md`, while keeping `.alint/` as the enforced gate). |
 | **Context-dependent / needs more data** | Log in `.agents/polish-repo/YYYY-MM-DD/<slug>.md` for `/house-keeping`. |
 
