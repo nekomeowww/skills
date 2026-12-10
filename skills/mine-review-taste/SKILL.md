@@ -27,14 +27,18 @@ Never dump everything into `AGENTS.md`. Route each theme by enforceability:
 | Theme Type | Target Artifact |
 |---|---|
 | **Deterministic syntax/API preference** (e.g., `make(...)`, `path.Join`, test package naming) | Native linter config (`golangci-lint`, `clippy`, `eslint`) first; only use `alint` if no deterministic rule exists. |
-| **Semantic / architectural smell** (e.g., hand-rolled parser, duplicated enum strings, misplaced format owner) | Atomic `.alint/<domain>/<rule>/rule.alint.toml` (prefer `builtInAgent = "basic-structured"` for fast 35B-class models, where `basic-coding-agent` frequently stalls without calling `report_findings`) + persistent `bad-*` / `good-*` calibration fixtures under `.alint/<domain>/<rule>/fixtures/` derived from the PR's real `before` and `after` hunks. |
+| **Semantic / architectural smell** (e.g., hand-rolled parser, duplicated enum strings, misplaced format owner) | Start as an **ephemeral probe rule** under `.alint/_ephemeral/<slug>/rule.alint.toml` (prefer `builtInAgent = "basic-structured"` for fast 35B-class models, where `basic-coding-agent` frequently stalls without calling `report_findings`). Only promote to permanent `.alint/<domain>/<rule>/` with persisted `bad-*` / `good-*` fixtures during consolidation. |
 | **Broad language idiom or scouting habit** | Append a concise bullet to `imitate-code-taste/references/<lang>.md` (and optionally a 1-line pointer in `AGENTS.md`, while keeping `.alint/` as the enforced gate). |
 | **Context-dependent / needs more data** | Log in `.agents/polish-repo/YYYY-MM-DD/<slug>.md` for `/house-keeping`. |
 
-- **Done when**: every promoted theme is written to its target artifact with zero repo-specific spoilers in `rule.alint.toml`, and every new `alint` rule has persisted `bad-*` / `good-*` fixtures (not just ephemeral `/tmp` snapshots).
+- **Done when**: every semantic candidate is drafted as a repo-agnostic ephemeral probe rule (zero repo-specific spoilers) and deterministic checks are routed to native linters or `AGENTS.md`.
 
-### 4. Calibrate, Generalize & Hand Off
-For every new `alint` rule, hand off to `polish-repo` (`references/adversarial-loop.md`):
-1. **Snapshot & fixture calibration**: run `alint` with `--no-cache` against both the persisted `bad-*`/`good-*` fixtures and the real pre-fix vs post-fix git snapshots until **100% recall on `bad-*`/pre-fix and 0 FP on `good-*`/post-fix**.
-2. **Held-out generalization check**: run the new rules on 4–6 untouched sibling files from the same repo to verify real-world precision and catch overly strict edge cases (e.g., deciding whether a domain-obvious filename inside its own package needs a provenance link) before committing.
-- **Done when**: every new rule passes fixture + snapshot calibration, clears the held-out check with actionable `evidence.suggestion` guidance, and is wired into `alint.config.toml` at `"warn"`.
+### 4. Ephemeral Probe, Reflect & Consolidate
+Follow the two-stage lifecycle in `polish-repo/references/alint-architecture.md` (and `adversarial-loop.md` for worktree calibration):
+1. **Probe & reflect loop**: Run the `.alint/_ephemeral/` rules with `--no-cache` against both real `before`/`after` PR snapshots and 4–6 untouched sibling files. Have an agent read every finding in context, **critically judge whether each hit is a real problem or noise**, fix confirmed issues if appropriate, and refine the ephemeral rule prompt until recall is 100% on `before` and precision/guidance are satisfactory on real files.
+2. **Consolidate under rule budget (8–12 active rules)**: Never let rules accumulate unchecked. For each stabilized ephemeral rule, choose one consolidation path:
+   - **Merge** into an existing permanent `.alint/` rule (verify combined recall doesn't drop).
+   - **Graduate down** to a deterministic tool (`ast-grep`, `semgrep`, `golangci-lint`, `clippy`) if the refined signal is syntactic.
+   - **Promote** to `.alint/<domain>/<rule>/rule.alint.toml` with persisted `bad-*`/`good-*` fixtures and tight `[[config.group]]` globs at `"warn"` (retire/merge a stale rule if over budget).
+   - **Retire** after a one-off repo sweep if it does not warrant permanent PR gating.
+- **Done when**: `.alint/_ephemeral/` is emptied (every probe merged, graduated, promoted with persisted fixtures, or retired) and permanent rules remain within the repo's rule budget.

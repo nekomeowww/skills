@@ -60,3 +60,22 @@ Reserve `alint` for semantic taste and design invariants that static tools canno
 ## Dual Memory (`AGENTS.md` + `.alint/`)
 
 When a pitfall recurs often enough to document in `AGENTS.md`, keep its `.alint/` rule active. `AGENTS.md` informs agents upfront to reduce churn; `.alint/` enforces the invariant mechanically at review time. Treat `AGENTS.md` as guidance and `.alint/` as the gate.
+
+## Ephemeral Probe Rules & Consolidation (Rule Budget)
+
+Because LLM lint cost scales as `files × rules` and even a 1% FPR compounds across dozens of rules, **never commit a freshly drafted rule straight into the permanent PR gate**. Use a two-stage lifecycle:
+
+### Stage 1: Ephemeral Probe → Read, Reflect & Refine
+1. **Draft cheaply**: Place experimental rules in `.alint/_ephemeral/<slug>/rule.alint.toml` (gitignored or kept out of `alint.config.toml`) and run them with `--no-cache` against target packages or the repo.
+2. **Read & reflect on every hit**: Have an agent inspect each finding in its real code context and critically judge whether it is a genuine defect/taste violation or noise—do not blindly fix or blindly accept.
+3. **Refine the rule itself**: Fix confirmed real issues across the codebase, tighten the ephemeral rule's criteria and `evidence.suggestion` to eliminate false positives, and re-run `--no-cache` until precision and recall are satisfactory.
+
+### Stage 2: Consolidation (Rule Budget: 8–12 Active Rules)
+Keep permanent `alint.config.toml` rules bounded at **8–12 active rules** (soft ceiling ~15). Once an ephemeral rule stabilizes, consolidate it into exactly one outcome:
+
+| Outcome | When to Choose | Action |
+| :--- | :--- | :--- |
+| **Merge** | Overlap with an existing rule (e.g., a blind spot or missing signal). | Add the signal to the existing rule and verify combined recall on fixtures does not drop. |
+| **Graduate down** | The refined check turned out to be purely syntactic/structural. | Replace with a deterministic rule (`ast-grep`, `semgrep`, `golangci-lint`, `clippy`, `eslint`) and delete the ephemeral rule. |
+| **Promote** | Genuinely semantic, cross-cutting, and proven low-noise on real files. | Move to `.alint/<domain>/<rule>/rule.alint.toml` with persisted `bad-*`/`good-*` fixtures and tight `[[config.group]]` globs. If over budget, merge or retire a stale rule first. |
+| **Retire** | One-off repo sweep (all occurrences already fixed) or too narrow/noisy for every PR. | Delete the ephemeral rule; optionally keep a 1-line note in `.agents/polish-repo/` or `imitate-code-taste/references/<lang>.md`. |

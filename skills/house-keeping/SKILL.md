@@ -30,7 +30,13 @@ Sort every journal entry and scan finding into exactly one bucket:
 | **Quick Cleanups** | Safe, local, non-breaking fixes (dead code, naming drift, minor duplication, stale comments). | Execute immediately and verify tests + linters pass. |
 | **Re-Scout Needed** | Hand-rolled utility or aging dependency that may have a stronger ecosystem replacement. | Invoke `scouting-for-ecosystem` (or queue a scoped scout task). |
 | **API / Module Polish** | Structural debt, leaked internal types, tangled modules, or weak test stratification. | Hand off to `polish-repo` (interactive) or `polish-repo-auto` (autonomous). |
-| **Codify as `alint` Rule** | Recurring pitfall observed ≥2 times across journal entries or sprint commits. | Author an atomic `rule.alint.toml` candidate and calibrate via `polish-repo`'s adversarial loop. |
+| **Codify as `alint` Rule** | Recurring pitfall observed ≥2 times across journal entries or sprint commits. | Draft an ephemeral probe rule under `.alint/_ephemeral/<slug>/`, run the read-reflect-refine loop, then consolidate under the repo's rule budget. |
+
+### 3b. Consolidate `alint` Rules (Rule Budget: 8–12 Active Rules)
+
+Audit both `.alint/_ephemeral/` probes and existing permanent `.alint/` rules against [`../polish-repo/references/alint-architecture.md`](../polish-repo/references/alint-architecture.md):
+- **Consolidate ephemeral probes**: Merge into an existing rule, graduate down to a deterministic linter (`ast-grep` / `golangci-lint` / `clippy`), promote with persisted `bad-*`/`good-*` fixtures and tight globs, or retire after a one-off sweep.
+- **Prune permanent rules**: Merge overlapping rules and retire/downgrade stale rules that produce noise or no longer catch real issues so `alint.config.toml` stays within the 8–12 active rule budget.
 
 Log any newly discovered deferred items as fresh entries under `.agents/polish-repo/YYYY-MM-DD/<slug>.md` following [`../polish-repo/references/rsi-journal.md`](../polish-repo/references/rsi-journal.md).
 
