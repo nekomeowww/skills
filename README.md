@@ -44,10 +44,10 @@ Install the suite with your agent skill manager or copy the `skills/` directory 
 
 ```bash
 # Using the skills CLI
-npx skills add <repo-url>
+npx skills add nekomeowww/skills
 
 # Or clone and symlink a suite into your local skills directory
-git clone <repo-url> skills
+git clone https://github.com/nekomeowww/skills.git skills
 ln -sfn "$(pwd)/skills/skills/polish-repo-with-alint/"* ~/.agents/skills/
 ```
 
