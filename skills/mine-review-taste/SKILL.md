@@ -27,12 +27,14 @@ Never dump everything into `AGENTS.md`. Route each theme by enforceability:
 | Theme Type | Target Artifact |
 |---|---|
 | **Deterministic syntax/API preference** (e.g., `make(...)`, `path.Join`, test package naming) | Native linter config (`golangci-lint`, `clippy`, `eslint`) first; only use `alint` if no deterministic rule exists. |
-| **Semantic / architectural smell** (e.g., hand-rolled parser, duplicated enum strings, misplaced format owner) | Atomic `.alint/<domain>/<rule>/rule.alint.toml` + `bad-*` / `good-*` calibration fixtures derived from the PR's real `before` and `after` hunks. |
+| **Semantic / architectural smell** (e.g., hand-rolled parser, duplicated enum strings, misplaced format owner) | Atomic `.alint/<domain>/<rule>/rule.alint.toml` (prefer `builtInAgent = "basic-structured"` for fast 35B-class models, where `basic-coding-agent` frequently stalls without calling `report_findings`) + persistent `bad-*` / `good-*` calibration fixtures under `.alint/<domain>/<rule>/fixtures/` derived from the PR's real `before` and `after` hunks. |
 | **Broad language idiom or scouting habit** | Append a concise bullet to `imitate-code-taste/references/<lang>.md` (and optionally a 1-line pointer in `AGENTS.md`, while keeping `.alint/` as the enforced gate). |
 | **Context-dependent / needs more data** | Log in `.agents/polish-repo/YYYY-MM-DD/<slug>.md` for `/house-keeping`. |
 
-- **Done when**: every promoted theme is written to its target artifact with zero repo-specific spoilers in `rule.alint.toml`.
+- **Done when**: every promoted theme is written to its target artifact with zero repo-specific spoilers in `rule.alint.toml`, and every new `alint` rule has persisted `bad-*` / `good-*` fixtures (not just ephemeral `/tmp` snapshots).
 
-### 4. Calibrate & Hand Off
-For every new `alint` rule, hand off to `polish-repo` (`references/adversarial-loop.md`): run `alint` with `--no-cache` against the `bad-*`/`good-*` fixtures and an isolated worktree of the pre-fix commit until **100% recall on `bad-*` and 0 FP on `good-*`**.
-- **Done when**: every new rule passes fixture calibration and is wired into `alint.config.toml` at `"warn"`.
+### 4. Calibrate, Generalize & Hand Off
+For every new `alint` rule, hand off to `polish-repo` (`references/adversarial-loop.md`):
+1. **Snapshot & fixture calibration**: run `alint` with `--no-cache` against both the persisted `bad-*`/`good-*` fixtures and the real pre-fix vs post-fix git snapshots until **100% recall on `bad-*`/pre-fix and 0 FP on `good-*`/post-fix**.
+2. **Held-out generalization check**: run the new rules on 4–6 untouched sibling files from the same repo to verify real-world precision and catch overly strict edge cases (e.g., deciding whether a domain-obvious filename inside its own package needs a provenance link) before committing.
+- **Done when**: every new rule passes fixture + snapshot calibration, clears the held-out check with actionable `evidence.suggestion` guidance, and is wired into `alint.config.toml` at `"warn"`.
