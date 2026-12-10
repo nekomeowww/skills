@@ -1,0 +1,38 @@
+---
+name: mine-review-taste
+description: Distill a reviewer's recurring PR review comments and their before/after fix commits from GitHub into reusable taste references, calibrated alint rules with bad/good fixtures, or RSI journal entries. Use when the user asks to mine/distill PR review comments, learn their code-review taste from GitHub PRs, turn repeated review feedback into alint rules, or invokes /mine-review-taste.
+---
+
+# Mine Review Taste
+
+Extract recurring architectural and style taste from real GitHub PR review threads (`comment` + `diff_hunk` + follow-up fix commit) and turn them into durable, enforceable assets.
+
+## Workflow
+
+### 1. Fetch & Pair Review Threads
+Run `scripts/fetch-pr-reviews.sh <owner/repo> [reviewer-login] [limit]` (uses `gh api`) to export recent inline review comments grouped by thread (`in_reply_to_id`).
+- Keep threads where a human reviewer flagged a code/design issue and a follow-up commit resolved it.
+- Discard pure acknowledgments ("LGTM", "Done"), typos, and one-off product-logic bugs.
+- **Done when**: you have a structured list of `(pr, path, line, reviewer_comment, diff_hunk, resolution_reply_or_commit)` pairs.
+
+### 2. Cluster into Latent Taste Themes
+Group threads that express the same underlying principle—even across different files or PRs (for example: "Do we have libs for this?" + "Better parser lib?" → *Reuse vetted libraries before hand-rolling parsers/matchers*; "I thought we have these enums already?" → *Reuse existing typed enums instead of string constants*; "Other tools use this file too?" → *Give shared formats their own owner package*).
+- Require **at least 2 independent occurrences** (or 1 explicit high-conviction architectural callout) before promoting a theme to a rule.
+- Strip all repo-specific symbol names when stating the latent principle.
+- **Done when**: each theme has a repo-agnostic principle, concrete local smell signals, and at least one real `(before, after)` pair from the PR history.
+
+### 3. Route Each Theme to the Right Artifact
+Never dump everything into `AGENTS.md`. Route each theme by enforceability:
+
+| Theme Type | Target Artifact |
+|---|---|
+| **Deterministic syntax/API preference** (e.g., `make(...)`, `path.Join`, test package naming) | Native linter config (`golangci-lint`, `clippy`, `eslint`) first; only use `alint` if no deterministic rule exists. |
+| **Semantic / architectural smell** (e.g., hand-rolled parser, duplicated enum strings, misplaced format owner) | Atomic `.alint/<domain>/<rule>/rule.alint.toml` + `bad-*` / `good-*` calibration fixtures derived from the PR's real `before` and `after` hunks. |
+| **Broad language idiom or scouting habit** | Append a concise bullet to `imitate-code-taste/references/<lang>.md` (and optionally a 1-line pointer in `AGENTS.md`, while keeping `.alint/` as the enforced gate). |
+| **Context-dependent / needs more data** | Log in `.agents/polish-repo/YYYY-MM-DD/<slug>.md` for `/house-keeping`. |
+
+- **Done when**: every promoted theme is written to its target artifact with zero repo-specific spoilers in `rule.alint.toml`.
+
+### 4. Calibrate & Hand Off
+For every new `alint` rule, hand off to `polish-repo` (`references/adversarial-loop.md`): run `alint` with `--no-cache` against the `bad-*`/`good-*` fixtures and an isolated worktree of the pre-fix commit until **100% recall on `bad-*` and 0 FP on `good-*`**.
+- **Done when**: every new rule passes fixture calibration and is wired into `alint.config.toml` at `"warn"`.
